@@ -61,5 +61,7 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-	matcher: ['/((?!_next/static/|_next/image$|images/|favicon\\.ico$|robots\\.txt$).*)'],
+	// "/" is listed on its own: under a base path, the root URL ("/mongonaut", without a trailing
+	// slash) reaches the proxy with an empty pathname, which the catch-all pattern does not match.
+	matcher: ['/', '/((?!_next/static/|_next/image$|images/|favicon\\.ico$|robots\\.txt$).*)'],
 };
