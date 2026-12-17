@@ -12,6 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from '@/components/ui/dialog';
+import { withBasePath } from '@/lib/base-path';
 
 export function ChangePasswordDialog({
 	open,
@@ -51,7 +52,7 @@ export function ChangePasswordDialog({
 
 		setSubmitting(true);
 		try {
-			const res = await fetch('/api/auth/change-password', {
+			const res = await fetch(withBasePath('/api/auth/change-password'), {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ currentPassword, newPassword }),

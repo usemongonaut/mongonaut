@@ -19,6 +19,7 @@ import { LazyJsonEditor, preloadJsonEditor } from '@/components/custom/lazy-json
 import { ShortcutTooltip } from '@/components/custom/shortcut-tooltip';
 import { useShortcut } from '@/hooks/use-shortcut';
 import { escapeRegex } from '@/lib/utils';
+import { stripBasePath } from '@/lib/base-path';
 
 type QueryMode = 'find' | 'aggregate';
 type FindInput = 'builder' | 'json';
@@ -224,7 +225,11 @@ export function QueryPanel({
 
 	const pushQuery = (params: URLSearchParams) => {
 		const qs = params.toString();
-		router.push(qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+		router.push(
+			qs
+				? `${stripBasePath(window.location.pathname)}?${qs}`
+				: stripBasePath(window.location.pathname),
+		);
 	};
 
 	const runFind = () => {
@@ -311,7 +316,7 @@ export function QueryPanel({
 		setProjectionFields('');
 		setProjectionMode('include');
 		setFilterError(null);
-		router.push(window.location.pathname);
+		router.push(stripBasePath(window.location.pathname));
 	};
 
 	const toggleFindInput = () => {

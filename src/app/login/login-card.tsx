@@ -7,6 +7,7 @@ import { Banner } from '@/components/ui/banner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { withBasePath } from '@/lib/base-path';
 
 interface LoginCardProps {
 	mode: AuthMode;
@@ -33,7 +34,7 @@ export function LoginCard({ mode, misconfigured, next, error }: LoginCardProps) 
 			<div className="flex w-full max-w-sm flex-col gap-10">
 				<div className="flex items-center justify-center gap-2.5">
 					<Image
-						src="/images/logo.svg"
+						src={withBasePath('/images/logo.svg')}
 						alt=""
 						aria-hidden="true"
 						width={48}
@@ -77,7 +78,7 @@ function PasswordForm({ next }: { next: string }) {
 		setSubmitting(true);
 		setErrorMessage(null);
 		try {
-			const url = `/api/auth/login?next=${encodeURIComponent(next)}`;
+			const url = withBasePath(`/api/auth/login?next=${encodeURIComponent(next)}`);
 			const res = await fetch(url, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
@@ -93,7 +94,7 @@ function PasswordForm({ next }: { next: string }) {
 				setSubmitting(false);
 				return;
 			}
-			window.location.href = data.redirect || next || '/';
+			window.location.href = withBasePath(data.redirect || next || '/');
 		} catch (err) {
 			setErrorMessage(err instanceof Error ? err.message : 'Network error.');
 			setSubmitting(false);
@@ -140,7 +141,7 @@ function AccountForm({ next }: { next: string }) {
 		setSubmitting(true);
 		setErrorMessage(null);
 		try {
-			const url = `/api/auth/login?next=${encodeURIComponent(next)}`;
+			const url = withBasePath(`/api/auth/login?next=${encodeURIComponent(next)}`);
 			const res = await fetch(url, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
@@ -156,7 +157,7 @@ function AccountForm({ next }: { next: string }) {
 				setSubmitting(false);
 				return;
 			}
-			window.location.href = data.redirect || next || '/';
+			window.location.href = withBasePath(data.redirect || next || '/');
 		} catch (err) {
 			setErrorMessage(err instanceof Error ? err.message : 'Network error.');
 			setSubmitting(false);
@@ -230,7 +231,7 @@ function AccountForm({ next }: { next: string }) {
 }
 
 function OidcLaunch({ next }: { next: string }) {
-	const href = `/api/auth/oidc/start?next=${encodeURIComponent(next)}`;
+	const href = withBasePath(`/api/auth/oidc/start?next=${encodeURIComponent(next)}`);
 	return (
 		<div className="flex flex-col gap-3">
 			<a href={href} className="contents">

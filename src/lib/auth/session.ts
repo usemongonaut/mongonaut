@@ -1,4 +1,5 @@
 import { AuthConfig, AuthMode, getPublicBaseURL } from '@/lib/auth/config';
+import { COOKIE_PATH } from '@/lib/base-path';
 
 export const SESSION_COOKIE = 'mongonaut_session';
 export const OIDC_FLOW_COOKIE = 'mongonaut_oidc_flow';
@@ -173,7 +174,7 @@ export function buildSessionCookieAttributes(opts: SessionCookieOptions): {
 } {
 	return {
 		maxAge: opts.ttlSeconds,
-		path: '/',
+		path: COOKIE_PATH,
 		httpOnly: true,
 		sameSite: 'lax',
 		secure: opts.secure,

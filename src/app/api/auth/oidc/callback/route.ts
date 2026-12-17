@@ -12,6 +12,7 @@ import {
 } from '@/lib/auth/session';
 import { safeInternalPath } from '@/lib/auth/redirect';
 import { audit } from '@/lib/mongo/audit';
+import { COOKIE_PATH, withBasePath } from '@/lib/base-path';
 
 export const runtime = 'nodejs';
 
@@ -26,10 +27,10 @@ interface OidcFlowState {
 }
 
 function loginErrorRedirect(req: NextRequest, code: string): NextResponse {
-	const url = new URL('/login', getPublicBaseURL(req.url));
+	const url = new URL(withBasePath('/login'), getPublicBaseURL(req.url));
 	url.searchParams.set('error', code);
 	const res = NextResponse.redirect(url);
-	res.cookies.set(OIDC_FLOW_COOKIE, '', { path: '/', maxAge: 0 });
+	res.cookies.set(OIDC_FLOW_COOKIE, '', { path: COOKIE_PATH, maxAge: 0 });
 	return res;
 }
 
@@ -123,7 +124,7 @@ export async function GET(req: NextRequest) {
 		outcome: 'success',
 	});
 
-	const target = new URL(safeInternalPath(flow.next), getPublicBaseURL(req.url));
+	const target = new URL(withBasePath(safeInternalPath(flow.next)), getPublicBaseURL(req.url));
 
 	const res = NextResponse.redirect(target);
 	res.cookies.set(SESSION_COOKIE, token, {
@@ -132,6 +133,6 @@ export async function GET(req: NextRequest) {
 			secure: isSecureRequest(req.url),
 		}),
 	});
-	res.cookies.set(OIDC_FLOW_COOKIE, '', { path: '/', maxAge: 0 });
+	res.cookies.set(OIDC_FLOW_COOKIE, '', { path: COOKIE_PATH, maxAge: 0 });
 	return res;
 }

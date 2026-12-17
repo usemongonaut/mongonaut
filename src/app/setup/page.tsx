@@ -5,6 +5,7 @@ import { getAuthConfig } from '@/lib/auth/config';
 import { countAccounts } from '@/lib/auth/accounts';
 import { SetupCard } from '@/app/setup/setup-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { withBasePath } from '@/lib/base-path';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ function SetupMisconfigured() {
 			<div className="flex w-full max-w-sm flex-col gap-10">
 				<div className="flex items-center justify-center gap-2.5">
 					<Image
-						src="/images/logo.svg"
+						src={withBasePath('/images/logo.svg')}
 						alt=""
 						aria-hidden="true"
 						width={48}

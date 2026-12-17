@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { normalizeBasePath } from './scripts/base-path.mjs';
 
 // React dev mode needs eval() for callstack reconstruction. Never in production.
 const isDev = process.env.NODE_ENV !== 'production';
@@ -29,7 +30,13 @@ const securityHeaders = [
 	},
 ];
 
+// Path prefix to serve Mongonaut under, e.g. /mongonaut. The Docker image is built with a
+// placeholder that scripts/start.mjs replaces at startup with MONGONAUT_BASE_PATH.
+const basePath = normalizeBasePath(process.env.MONGONAUT_BASE_PATH);
+
 const nextConfig: NextConfig = {
+	basePath: basePath || undefined,
+	env: { NEXT_PUBLIC_BASE_PATH: basePath },
 	output: 'standalone',
 	reactCompiler: true,
 	poweredByHeader: false,
