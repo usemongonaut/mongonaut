@@ -194,6 +194,54 @@ Release images carry a software bill of materials and a provenance attestation:
 docker buildx imagetools inspect ghcr.io/withzu/mongonaut:latest
 ```
 
+## Serving Under a Path Prefix
+
+To serve Mongonaut under a path of a host shared with other applications, for example
+`https://tools.example.com/mongonaut`, set `MONGONAUT_BASE_PATH` to that path. Every page, asset,
+API route, redirect and cookie then lives under it, and the session cookie is scoped to it, so
+several instances on one host keep separate sessions.
+
+```bash
+docker run --rm \
+  -p 8081:8081 \
+  -e MONGO_CONNECTION_URL="mongodb://host.docker.internal:27017/" \
+  -e MONGONAUT_BASE_PATH="/mongonaut" \
+  -e MONGONAUT_EXTERNAL_URL="https://tools.example.com" \
+  -e MONGONAUT_AUTH_SECRET="$(openssl rand -hex 32)" \
+  ghcr.io/withzu/mongonaut:latest
+```
+
+The reverse proxy forwards the path unchanged, prefix included:
+
+```nginx
+location /mongonaut {
+    proxy_pass http://127.0.0.1:8081;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Next.js fixes its base path at build time. The image is built with a placeholder that the
+container replaces with `MONGONAUT_BASE_PATH` when it starts, from a pristine copy of the files
+concerned, so the same image serves any path. Without `MONGONAUT_BASE_PATH` nothing is written at
+startup, which keeps read-only root file systems working; with it, the application directory has
+to be writable. When building from source, set `MONGONAUT_BASE_PATH` for `pnpm build` instead.
+
+The health check endpoints move under the prefix as well, for example `/mongonaut/api/ready`.
+
+With OIDC, the default callback URL moves under the prefix too: register
+`https://tools.example.com/mongonaut/api/auth/oidc/callback` at the identity provider, or set
+`MONGONAUT_OIDC_REDIRECT_URL` explicitly.
+
+The base path is applied by the image's start script (`scripts/start.mjs`). A container whose
+command is overridden to run `node server.js` directly still works at the root, but ignores
+`MONGONAUT_BASE_PATH`.
+
+Scoping the session cookie to the base path keeps sessions apart, but it is not a security
+boundary: another application on the same origin can still send same-origin requests to
+Mongonaut with the user's cookie. When the other applications on the host are not trusted, serve
+Mongonaut on a dedicated (sub)domain instead.
+
 ## Health Checks
 
 Mongonaut exposes two unauthenticated endpoints for orchestrators. Both are excluded from the login redirect and neither returns data from your databases.
@@ -342,6 +390,7 @@ For stronger protection, use a dedicated MongoDB account with only the required 
 | `MONGONAUT_QUERY_TIMEOUT` | Upper bound for a single query or pipeline in milliseconds | `15000` |
 | `MONGONAUT_UPDATE_CHECK` | Checks GitHub for a newer release and shows a small hint to administrators | `true` |
 | `MONGONAUT_BLOCK_BOTS` | Answers crawlers, scanners and HTTP clients without a browser User-Agent with `403` | `true` |
+| `MONGONAUT_BASE_PATH` | Path prefix to serve Mongonaut under, for example `/mongonaut`. See [Serving Under a Path Prefix](#serving-under-a-path-prefix) | None, served at the root |
 
 Set `MONGO_CONNECTION_URL` explicitly when running Mongonaut in a container. The fallback address points to the Mongonaut container itself.
 

@@ -6,6 +6,7 @@ import { Banner } from '@/components/ui/banner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { withBasePath } from '@/lib/base-path';
 
 export function SetupCard() {
 	const [email, setEmail] = useState('');
@@ -31,7 +32,7 @@ export function SetupCard() {
 
 		setSubmitting(true);
 		try {
-			const res = await fetch('/api/auth/setup', {
+			const res = await fetch(withBasePath('/api/auth/setup'), {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ email, password, name: name || undefined }),
@@ -46,7 +47,7 @@ export function SetupCard() {
 				setSubmitting(false);
 				return;
 			}
-			window.location.href = data.redirect || '/';
+			window.location.href = withBasePath(data.redirect || '/');
 		} catch (err) {
 			setErrorMessage(err instanceof Error ? err.message : 'Network error.');
 			setSubmitting(false);
@@ -58,7 +59,7 @@ export function SetupCard() {
 			<div className="flex w-full max-w-sm flex-col gap-10">
 				<div className="flex items-center justify-center gap-2.5">
 					<Image
-						src="/images/logo.svg"
+						src={withBasePath('/images/logo.svg')}
 						alt=""
 						aria-hidden="true"
 						width={48}

@@ -9,6 +9,7 @@ import { LogoMark } from '@/components/custom/logo-mark';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getAppVersion } from '@/lib/version';
+import { withBasePath } from '@/lib/base-path';
 
 interface ResourceLink {
 	href: string;
@@ -119,14 +120,14 @@ export default function AboutPage() {
 
 				<section className="bg-chrome flex flex-col items-start gap-5 rounded-lg border p-5 md:flex-row md:items-center">
 					<Image
-						src="/images/zu/logo.svg"
+						src={withBasePath('/images/zu/logo.svg')}
 						alt="The Zu Company"
 						width={687}
 						height={338}
 						className="-ml-2 h-12 w-auto shrink-0 md:ml-0 dark:hidden"
 					/>
 					<Image
-						src="/images/zu/logo-dark.svg"
+						src={withBasePath('/images/zu/logo-dark.svg')}
 						alt="The Zu Company"
 						width={687}
 						height={338}

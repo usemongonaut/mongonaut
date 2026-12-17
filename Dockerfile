@@ -10,9 +10,14 @@ RUN pnpm install --frozen-lockfile
 FROM base AS builder
 ENV NODE_ENV=production
 ENV CI=true
+# Placeholder base path, replaced at startup by MONGONAUT_BASE_PATH (scripts/base-path.mjs).
+ENV MONGONAUT_BASE_PATH=/__MONGONAUT_BASE_PATH__
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN pnpm build
+RUN pnpm build \
+    && cp -r public .next/standalone/public \
+    && cp -r .next/static .next/standalone/.next/static \
+    && node scripts/base-path.mjs prepare .next/standalone
 
 FROM node:24-alpine AS runner
 WORKDIR /app
@@ -30,14 +35,14 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=8081
 ENV HOSTNAME="0.0.0.0"
+# Path prefix to serve Mongonaut under, e.g. /mongonaut. Empty: served at the root.
+ENV MONGONAUT_BASE_PATH=""
 
 RUN apk add --no-cache dumb-init \
     && addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 COPY --from=builder --chown=nextjs:nodejs /app/scripts ./scripts
 
@@ -45,6 +50,6 @@ USER nextjs
 EXPOSE 8081
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||8081)+'/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+    CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||8081)+(process.env.MONGONAUT_BASE_PATH||'').trim().replace(/\/+$/,'')+'/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["dumb-init", "node", "server.js"]
+CMD ["dumb-init", "node", "scripts/start.mjs"]

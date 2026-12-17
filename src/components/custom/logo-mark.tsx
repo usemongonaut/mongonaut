@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/base-path';
 
 export function LogoMark({ className, priority }: { className?: string; priority?: boolean }) {
 	return (
 		<Image
-			src="/images/logo-mark.svg"
+			src={withBasePath('/images/logo-mark.svg')}
 			alt=""
 			aria-hidden="true"
 			width={380}

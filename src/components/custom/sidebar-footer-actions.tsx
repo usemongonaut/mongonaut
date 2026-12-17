@@ -12,6 +12,7 @@ import { usePreferredTheme } from '@/hooks/use-preferred-theme';
 import { fetchAuthMe, type AuthMeResponse } from '@/lib/auth/me-client';
 import type { AvailableUpdate } from '@/lib/update-check';
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/base-path';
 
 function ThemeToggle({ className }: { className?: string }) {
 	const { setTheme } = useTheme();
@@ -110,10 +111,14 @@ export function SidebarFooterActions({
 				className="-ml-[3px] flex shrink-0 items-center opacity-80 transition-opacity hover:opacity-100"
 			>
 				{/* oxlint-disable-next-line nextjs/no-img-element */}
-				<img src="/images/zu/logo.svg" alt="The Zu Company" className="h-5 w-auto dark:hidden" />
+				<img
+					src={withBasePath('/images/zu/logo.svg')}
+					alt="The Zu Company"
+					className="h-5 w-auto dark:hidden"
+				/>
 				{/* oxlint-disable-next-line nextjs/no-img-element */}
 				<img
-					src="/images/zu/logo-dark.svg"
+					src={withBasePath('/images/zu/logo-dark.svg')}
 					alt="The Zu Company"
 					className="hidden h-5 w-auto dark:block"
 				/>
@@ -163,7 +168,7 @@ export function SidebarFooterActions({
 				)}
 
 				{showLogout && (
-					<form method="POST" action="/api/auth/logout" className="contents">
+					<form method="POST" action={withBasePath('/api/auth/logout')} className="contents">
 						<Button
 							type="submit"
 							size="icon"

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAuthConfig, getPublicBaseURL } from '@/lib/auth/config';
 import { readSessionToken, SESSION_COOKIE } from '@/lib/auth/session';
 import { isBotBlockingEnabled, ROBOTS_DIRECTIVES, shouldBlockAsBot } from '@/lib/bots';
+import { COOKIE_PATH, withBasePath } from '@/lib/base-path';
 
 const PUBLIC_PREFIXES = ['/login', '/setup', '/api/auth/'];
 const PUBLIC_FILES = ['/favicon.ico', '/robots.txt', '/api/health', '/api/ready'];
@@ -45,7 +46,7 @@ export async function proxy(req: NextRequest) {
 		return NextResponse.next();
 	}
 
-	const loginUrl = new URL('/login', getPublicBaseURL(req.url));
+	const loginUrl = new URL(withBasePath('/login'), getPublicBaseURL(req.url));
 	const next = pathname + (search || '');
 	if (next && next !== '/' && !next.startsWith('/login')) {
 		loginUrl.searchParams.set('next', next);
@@ -53,12 +54,14 @@ export async function proxy(req: NextRequest) {
 
 	if (req.cookies.get(SESSION_COOKIE)) {
 		const res = NextResponse.redirect(loginUrl);
-		res.cookies.delete(SESSION_COOKIE);
+		res.cookies.set(SESSION_COOKIE, '', { path: COOKIE_PATH, maxAge: 0 });
 		return res;
 	}
 	return NextResponse.redirect(loginUrl);
 }
 
 export const config = {
-	matcher: ['/((?!_next/static/|_next/image$|images/|favicon\\.ico$|robots\\.txt$).*)'],
+	// "/" is listed on its own: under a base path, the root URL ("/mongonaut", without a trailing
+	// slash) reaches the proxy with an empty pathname, which the catch-all pattern does not match.
+	matcher: ['/', '/((?!_next/static/|_next/image$|images/|favicon\\.ico$|robots\\.txt$).*)'],
 };

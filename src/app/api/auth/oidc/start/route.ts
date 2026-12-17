@@ -10,6 +10,7 @@ import {
 	signPayload,
 } from '@/lib/auth/session';
 import { safeInternalPath } from '@/lib/auth/redirect';
+import { COOKIE_PATH, withBasePath } from '@/lib/base-path';
 
 export const runtime = 'nodejs';
 
@@ -25,14 +26,14 @@ interface OidcFlowState {
 
 function resolveRedirectUri(req: NextRequest, override: string | null): string {
 	if (override) return override;
-	const url = new URL('/api/auth/oidc/callback', getPublicBaseURL(req.url));
+	const url = new URL(withBasePath('/api/auth/oidc/callback'), getPublicBaseURL(req.url));
 	return url.toString();
 }
 
 export async function GET(req: NextRequest) {
 	const cfg = getAuthConfig();
 	if (cfg.mode !== 'OIDC' || !cfg.oidc || !cfg.secret) {
-		return NextResponse.redirect(new URL('/login', getPublicBaseURL(req.url)));
+		return NextResponse.redirect(new URL(withBasePath('/login'), getPublicBaseURL(req.url)));
 	}
 
 	const url = new URL(req.url);
@@ -66,7 +67,7 @@ export async function GET(req: NextRequest) {
 		httpOnly: true,
 		sameSite: 'lax',
 		secure: isSecureRequest(req.url),
-		path: '/',
+		path: COOKIE_PATH,
 		maxAge: 600,
 	});
 	return res;

@@ -18,6 +18,7 @@ import { passwordManagerIgnoreProps } from '@/components/ui/input';
 import { Kbd, ShortcutKeys } from '@/components/ui/kbd';
 import { listCollections, useRecentCollections } from '@/hooks/use-recent-collections';
 import { useIsMac } from '@/hooks/use-shortcut';
+import { withBasePath } from '@/lib/base-path';
 import { formatCombo, runShortcut, type ShortcutId } from '@/lib/shortcuts';
 import type { Database } from '@/lib/types/mongo';
 import { cn, formatCount } from '@/lib/utils';
@@ -187,7 +188,7 @@ function PaletteBody({
 		if (!item) return;
 		close();
 		if (item.href) {
-			if (newTab) window.open(item.href, '_blank', 'noopener');
+			if (newTab) window.open(withBasePath(item.href), '_blank', 'noopener');
 			else router.push(item.href);
 		} else if (item.shortcut) {
 			runShortcut(item.shortcut);
