@@ -1,6 +1,6 @@
 import fs from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
-import ts from 'typescript';
 
 export async function resolve(specifier, context, nextResolve) {
 	if (specifier === 'server-only') {
@@ -48,12 +48,9 @@ export async function load(url, context, nextLoad) {
 	}
 	if (pathname.endsWith('.ts') || pathname.endsWith('.tsx')) {
 		const content = fs.readFileSync(pathname, 'utf8');
-		const transpiled = ts.transpileModule(content, {
-			compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-		});
 		return {
 			format: 'module',
-			source: transpiled.outputText,
+			source: stripTypeScriptTypes(content, { mode: 'transform' }),
 			shortCircuit: true,
 		};
 	}

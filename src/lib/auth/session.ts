@@ -1,4 +1,5 @@
-import { AuthConfig, AuthMode, getPublicBaseURL } from '@/lib/auth/config';
+import type { AuthConfig, AuthMode } from '@/lib/auth/config';
+import { getPublicBaseURL } from '@/lib/auth/config';
 import { COOKIE_PATH } from '@/lib/base-path';
 
 export const SESSION_COOKIE = 'mongonaut_session';

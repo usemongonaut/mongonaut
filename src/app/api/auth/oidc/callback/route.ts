@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getAuthConfig, getPublicBaseURL } from '@/lib/auth/config';
 import { exchangeCodeForTokens, isEmailAllowed, verifyIdToken } from '@/lib/auth/oidc';
 import {

@@ -8,7 +8,7 @@ import {
 	validateDatabaseName,
 	type IndexSummary,
 } from '@/lib/mongoController';
-import { Collection, Database, ServerInfo } from '@/lib/types/mongo';
+import type { Collection, Database, ServerInfo } from '@/lib/types/mongo';
 import { clampInt, envBool, envInt } from '@/lib/env';
 import {
 	canAdministerInstance,

@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, ReactNode, useId, useState } from 'react';
+import type { ReactNode } from 'react';
+import { Fragment, useId, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
 	ChevronDownIcon,
