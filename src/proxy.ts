@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAuthConfig, getPublicBaseURL } from '@/lib/auth/config';
 import { readSessionToken, SESSION_COOKIE } from '@/lib/auth/session';
 import { isBotBlockingEnabled, ROBOTS_DIRECTIVES, shouldBlockAsBot } from '@/lib/bots';
-import { withBasePath } from '@/lib/base-path';
+import { COOKIE_PATH, withBasePath } from '@/lib/base-path';
 
 const PUBLIC_PREFIXES = ['/login', '/setup', '/api/auth/'];
 const PUBLIC_FILES = ['/favicon.ico', '/robots.txt', '/api/health', '/api/ready'];
@@ -54,7 +54,7 @@ export async function proxy(req: NextRequest) {
 
 	if (req.cookies.get(SESSION_COOKIE)) {
 		const res = NextResponse.redirect(loginUrl);
-		res.cookies.delete(SESSION_COOKIE);
+		res.cookies.set(SESSION_COOKIE, '', { path: COOKIE_PATH, maxAge: 0 });
 		return res;
 	}
 	return NextResponse.redirect(loginUrl);

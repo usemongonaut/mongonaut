@@ -229,6 +229,19 @@ to be writable. When building from source, set `MONGONAUT_BASE_PATH` for `pnpm b
 
 The health check endpoints move under the prefix as well, for example `/mongonaut/api/ready`.
 
+With OIDC, the default callback URL moves under the prefix too: register
+`https://tools.example.com/mongonaut/api/auth/oidc/callback` at the identity provider, or set
+`MONGONAUT_OIDC_REDIRECT_URL` explicitly.
+
+The base path is applied by the image's start script (`scripts/start.mjs`). A container whose
+command is overridden to run `node server.js` directly still works at the root, but ignores
+`MONGONAUT_BASE_PATH`.
+
+Scoping the session cookie to the base path keeps sessions apart, but it is not a security
+boundary: another application on the same origin can still send same-origin requests to
+Mongonaut with the user's cookie. When the other applications on the host are not trusted, serve
+Mongonaut on a dedicated (sub)domain instead.
+
 ## Health Checks
 
 Mongonaut exposes two unauthenticated endpoints for orchestrators. Both are excluded from the login redirect and neither returns data from your databases.
