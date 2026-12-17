@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server';
 import { envInt } from '@/lib/env';
 
 interface Bucket {

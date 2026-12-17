@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, ReactNode, useContext, useState, useTransition } from 'react';
+import type { ReactNode } from 'react';
+import { createContext, useContext, useState, useTransition } from 'react';
 import {
 	collectSidebarDatabaseInformation,
 	getServerInfo,
@@ -8,7 +9,7 @@ import {
 	listDatabases,
 } from '@/actions/databaseOperation';
 import { DatabaseContent } from '@/components/custom/database-content';
-import { Database, ServerInfo } from '@/lib/types/mongo';
+import type { Database, ServerInfo } from '@/lib/types/mongo';
 
 interface ViewerInfo {
 	isAccountAdmin: boolean;

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ConnectionError } from '@/components/error/connection-error';
 import { AppShortcuts } from '@/components/custom/app-shortcuts';
 import { AppSidebar } from '@/components/custom/app-sidebar';

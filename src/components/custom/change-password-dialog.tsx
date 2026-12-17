@@ -1,6 +1,7 @@
 'use client';
 
-import { cloneElement, FormEvent, useId, useState, type ReactElement } from 'react';
+import type { FormEvent } from 'react';
+import { cloneElement, useId, useState, type ReactElement } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

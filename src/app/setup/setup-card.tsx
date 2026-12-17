@@ -1,6 +1,7 @@
 'use client';
 
-import { cloneElement, FormEvent, useId, useState, type ReactElement } from 'react';
+import type { FormEvent } from 'react';
+import { cloneElement, useId, useState, type ReactElement } from 'react';
 import Image from 'next/image';
 import { Banner } from '@/components/ui/banner';
 import { Button } from '@/components/ui/button';

@@ -1,13 +1,6 @@
-import {
-	Document,
-	Filter,
-	IndexSpecification,
-	MongoClient,
-	MongoError,
-	MongoServerError,
-	Sort,
-} from 'mongodb';
-import { CollectionStats, IndexSummary, ServerInfo } from '@/lib/types/mongo';
+import type { Document, Filter, IndexSpecification, Sort } from 'mongodb';
+import { MongoClient, MongoError, MongoServerError } from 'mongodb';
+import type { CollectionStats, IndexSummary, ServerInfo } from '@/lib/types/mongo';
 import { env, envInt } from '@/lib/env';
 import { MongoConnectionError } from '@/lib/errors/mongo';
 

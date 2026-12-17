@@ -1,5 +1,6 @@
-import { createRemoteJWKSet, jwtVerify, JWTPayload } from 'jose';
-import { OidcConfig } from '@/lib/auth/config';
+import type { JWTPayload } from 'jose';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import type { OidcConfig } from '@/lib/auth/config';
 
 interface DiscoveryDocument {
 	authorization_endpoint: string;

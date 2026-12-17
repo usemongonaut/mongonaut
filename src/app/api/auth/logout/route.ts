@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { OIDC_FLOW_COOKIE, REDIRECT_COOKIE, SESSION_COOKIE } from '@/lib/auth/session';
 import { getPublicBaseURL } from '@/lib/auth/config';
 import { CROSS_SITE_ERROR, isSameOriginRequest } from '@/lib/auth/origin';
