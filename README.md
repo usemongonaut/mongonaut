@@ -180,13 +180,18 @@ The example binds Mongonaut to localhost. Put a TLS enabled reverse proxy in fro
 
 ## Container Images
 
-Mongonaut release images are published through GitHub Container Registry for Linux on AMD64 and ARM64.
+Mongonaut release images are published to GitHub Container Registry and Docker Hub for Linux on AMD64 and ARM64. Both registries carry the same images and tags, so use whichever suits your environment.
 
 ```text
 ghcr.io/withzu/mongonaut:latest
+thezucompany/mongonaut:latest
 ```
 
 Available versions are listed on the [GitHub Releases page](https://github.com/withzu/mongonaut/releases).
+
+Every release is tagged with its exact version, such as `1.4.2`, and additionally with `1.4`, `1` and `latest`, which always point to the newest matching release. Prereleases only receive their exact version tag.
+
+Images in both registries are immutable: once a version tag is published it is never overwritten or rebuilt. Pin an exact version tag in production to get reproducible deployments and upgrade deliberately.
 
 Release images carry a software bill of materials and a provenance attestation:
 
